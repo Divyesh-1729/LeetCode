@@ -1,21 +1,21 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        unordered_map<int,int>mp;
-        int m=operations.size();
+        unordered_map<int,int>positions;
         for(int i=0;i<nums.size();i++)
         {
-            mp[nums[i]]=i;
+            positions[nums[i]]=i;
         }
-        for(int i=0;i<m;i++)
-        {
-            int oldval=operations[i][0];
-            int newval=operations[i][1];
 
-            int idx = mp[oldval];
-            nums[idx]=newval;
-            mp[newval]=idx;
-            mp.erase(oldval);
+        for(auto& it:operations)
+        {
+            int old= it[0];
+            int neww=it[1];
+
+            int index=positions[old];
+            nums[index]=neww;
+            positions.erase(old);
+            positions[neww]=index;
         }
         return nums;
     }
