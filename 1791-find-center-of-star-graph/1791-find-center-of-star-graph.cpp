@@ -1,20 +1,20 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        unordered_map<int,int>mp;
-        for(auto& it:edges)
+        vector<int>all;
+        for(int i=0;i<edges.size();i++)
         {
-            mp[it[0]]++;
-            mp[it[1]]++;
+            all.push_back(edges[i][0]);
+            all.push_back(edges[i][1]);
         }
-        for(auto& it:mp)
+        sort(all.begin(),all.end());
+        for(int i=0;i<all.size()-1;i++)
         {
-            if(it.second==edges.size())
+            if(all[i]==all[i+1])
             {
-                return it.first;
+                return all[i];
             }
         }
-        return -1;
-
+        return 0;
     }
 };
